@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mingazov Denis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#050505;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle, rgba(255,0,0,0.2), transparent 60%);
+animation:bgMove 10s linear infinite;
+}
+
+@keyframes bgMove{
+0%{transform:translate(0,0)}
+50%{transform:translate(-20%,-20%)}
+100%{transform:translate(0,0)}
+}
+
+.container{
+position:relative;
+width:92%;
+max-width:420px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,0,0,0.3);
+box-shadow:0 0 40px rgba(255,0,0,0.3);
+text-align:center;
+}
+
+.avatar{
+width:130px;
+height:130px;
+border-radius:50%;
+border:3px solid red;
+object-fit:cover;
+box-shadow:0 0 30px red;
+margin-bottom:15px;
+}
+
+h1{margin:10px 0 5px;font-size:26px;font-weight:800}
+.subtitle{color:#aaa;font-size:14px;margin-bottom:20px}
+
+.link{
+display:block;
+padding:15px;
+margin:10px 0;
+border-radius:14px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,0,0,0.4);
+text-decoration:none;
+color:white;
+transition:0.25s;
+}
+
+.link:hover{
+transform:scale(1.07);
+box-shadow:0 0 20px red;
+}
+
+.cta{
+display:block;
+padding:18px;
+margin-top:15px;
+border-radius:16px;
+background:linear-gradient(45deg,#ff0000,#8b0000);
+text-decoration:none;
+color:white;
+font-weight:800;
+box-shadow:0 0 40px red;
+}
+
+.counter{
+margin-top:15px;
+color:#888;
+font-size:12px
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="https://i.ibb.co/RGgZQYCj/avatar-jpg.jpg" class="avatar">
+
+<h1>Мингазов Денис</h1>
+<div class="subtitle">Трейдер • Крипта • Заработок</div>
+
+<a href="https://www.bydfi.com/invite?ru=Razryxa2" class="cta">🚀 Начать зарабатывать</a>
+
+<a href="https://t.me/BYDFi_Den" class="link">✈ Telegram</a>
+<a href="https://www.instagram.com/mingazov_denisbydfi" class="link">📸 Instagram</a>
+<a href="https://youtube.com/@mingazovbydfi" class="link">▶ YouTube</a>
+
+<div class="counter" id="counter">Переходы: 0</div>
+
+</div>
+
+<script>
+let count = localStorage.getItem('clicks') || 0;
+const counter = document.getElementById('counter');
+counter.innerText = 'Переходы: ' + count;
+
+document.querySelectorAll('a').forEach(btn => {
+  btn.addEventListener('click', () => {
+    count++;
+    localStorage.setItem('clicks', count);
+    counter.innerText = 'Переходы: ' + count;
+  });
+});
+</script>
+
+</body>
+</html>
